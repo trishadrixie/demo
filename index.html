@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winnipeg Mobile Car Detailing | Sam's Signature Experts - Interior & Exterior Services</title>
+
+  <!-- Meta SEO -->
+  <meta name="description" content="Looking for expert mobile car detailing in Winnipeg? Sam's Signature Experts brings professional-grade interior & exterior detailing to your door. 100% satisfaction guaranteed. Book now!" />
+  <meta name="keywords" content="Winnipeg car detailing, mobile car detailing Winnipeg, interior detailing Winnipeg, exterior car cleaning Winnipeg, ceramic coating, paint correction, mobile auto detailing" />
+  <meta name="author" content="Sam's Signature Experts" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Sam's Signature Experts | Winnipeg Mobile Car Detailing" />
+  <meta property="og:description" content="100% mobile car detailing in Winnipeg. Interior & exterior services. Trusted, affordable, and guaranteed." />
+  <meta property="og:image" content="https://samssignatureexperts.com/og-image.jpg" />
+  <meta property="og:url" content="https://samssignatureexperts.com/" />
+  <meta property="og:type" content="website" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sam's Signature Experts | Winnipeg Car Detailing" />
+  <meta name="twitter:description" content="Trusted Winnipeg-based mobile car detailing. Book today!" />
+  <meta name="twitter:image" content="https://samssignatureexperts.com/twitter-card.jpg" />
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://samssignatureexperts.com/" />
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Sam's Signature Experts",
+    "image": "https://samssignatureexperts.com/logo.png",
+    "@id": "https://samssignatureexperts.com",
+    "url": "https://samssignatureexperts.com",
+    "telephone": "+1-204-123-4567",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Winnipeg",
+      "addressRegion": "MB",
+      "postalCode": "R2C0A1",
+      "addressCountry": "CA"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 49.8951,
+      "longitude": -97.1384
+    },
+    "areaServed": {
+      "@type": "Place",
+      "name": "Winnipeg, Manitoba"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "08:00",
+      "closes": "18:00"
+    },
+    "sameAs": [
+      "https://www.facebook.com/samssignatureexperts",
+      "https://www.instagram.com/samssignatureexperts"
+    ]
+  }
+  </script>
+</head>
+<body class="website-container">
+
+<!-- Header & Navigation -->
+<header class="nav-bar">
+  <div class="nav-container nav-content">
+    <div class="nav-brand">
+      <div class="brand-logo">
+        <img src="https://imgur.com/KSbMqSL.jpeg" alt="Logo" class="logo-img" />
+      </div>
+      <span class="brand-text">Sam's Signature Experts</span>
+    </div>
+
+    <nav class="desktop-nav">
+      <a class="nav-link" href="#">Home</a>
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#services">Services</a>
+      <a class="nav-link" href="#gallery">Gallery</a>
+      <a class="nav-link" href="#testimonials">Reviews</a>
+      <a class="nav-link" href="#contact">Contact</a>
+      <button class="book-now-btn" onclick="openBookingModal()">Book Now</button>
+    </nav>
+
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+  </div>
+</header>
+
+<!-- Overlay for Mobile Nav -->
+<div id="overlay" class="mobile-nav-overlay" onclick="closeMobileMenu()"></div>
+
+<!-- Mobile Navigation -->
+<nav id="mobileNav" class="mobile-nav">
+  <!-- ✨ Close Button -->
+  <button class="close-btn" onclick="closeMobileMenu()">×</button>
+
+  <div class="mobile-nav-content">
+    <a class="mobile-nav-link" href="#about" onclick="closeMobileMenu()">About</a>
+    <a class="mobile-nav-link" href="#services" onclick="closeMobileMenu()">Services</a>
+    <a class="mobile-nav-link" href="#gallery" onclick="closeMobileMenu()">Gallery</a>
+    <a class="mobile-nav-link" href="#testimonials" onclick="closeMobileMenu()">Reviews</a>
+    <a class="mobile-nav-link" href="#contact" onclick="closeMobileMenu()">Contact</a>
+    <button class="mobile-book-btn" onclick="openBookingModal()">Book Now</button>
+  </div>
+</nav>
+
+
+<!-- Hero Section -->
+<section class="hero-section">
+  <!-- ✅ Background Image Container -->
+<div class="car-image-container">
+  <img src="https://imgur.com/XM2cusI.png" alt="2023 Tesla Model 3 Silver" class="car-image" />
+  <div class="car-shadow"></div>
+</div>
+
+  <div class="hero-content hero-text">
+    <h1 class="hero-title">Mobile Car Detailing in <span class="title-accent">Winnipeg</span></h1>
+    <p class="hero-subtitle">Interior, Exterior Services at Your Door</p>
+    <p class="hero-desc-text">Whether you're at home or work, we bring top‑tier car detailing to you.</p>
+
+    <div class="stats-container">
+      <div class="stat-item"><div class="stat-number" id="carsDetailed">0+</div><div class="stat-label">Cars Detailed</div></div>
+      <div class="stat-item"><div class="stat-number" id="clientsSatisfied">0%</div><div class="stat-label">Client Satisfaction</div></div>
+      <div class="stat-item"><div class="stat-number" id="milesMoved">0+</div><div class="stat-label">Kms Moved</div></div>
+    </div>
+
+    <div class="hero-cta">
+      <button class="cta-button" onclick="openBookingModal()">Book Now <span class="cta-arrow">→</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- About / Why Choose Us -->
+<section id="about" class="about-section">
+  <div class="section-header">
+    <h2 class="section-title">Your Car, Detailed Where & When You Want</h2>
+    <p class="section-subtitle quality-tagline">We bring the quality to you.</p>
+  </div>
+
+  <div class="features-wrapper">
+    <div class="features-grid">
+      <div class="feature-card">
+        <i data-lucide="car"></i>
+        <h3 class="feature-title">100% Mobile Service</h3>
+        <p class="feature-description">We come to you, or you can come to us</p>
+      </div>
+
+      <div class="feature-card">
+        <i data-lucide="badge-check"></i>
+        <h3 class="feature-title">Professional‑Grade Tools</h3>
+        <p class="feature-description">Top‑tier products and equipment</p>
+      </div>
+
+      <div class="feature-card">
+        <i data-lucide="sparkles"></i>
+        <h3 class="feature-title">Complete Packages</h3>
+        <p class="feature-description">Interior & exterior detailing packages</p>
+      </div>
+
+      <div class="feature-card">
+        <i data-lucide="clock"></i>
+        <h3 class="feature-title">Fast & Reliable</h3>
+        <p class="feature-description">Fast, friendly, and reliable service</p>
+      </div>
+
+      <div class="feature-card">
+        <i data-lucide="star"></i>
+        <h3 class="feature-title">Quality Guarantee</h3>
+        <p class="feature-description">100% satisfaction guaranteed</p>
+      </div>
+
+      <div class="feature-card">
+        <i data-lucide="shield-check"></i>
+        <h3 class="feature-title">Transparent Pricing</h3>
+        <p class="feature-description">Affordable pricing with no hidden fees</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="gallery-section">
+  <h2 class="section-title">Our Work</h2>
+  <p class="transform-tagline">Transforming vehicles, one detail at a time</p>
+  <div class="gallery-grid">
+
+    <div class="gallery-card">
+      <div class="gallery-image-wrapper">
+        <img src="https://imgur.com/4AACSu4.jpg" alt="Interior before" class="gallery-image" />
+        <div class="gallery-overlay">
+          <p class="gallery-description">Deep cleaning that restores like‑new condition</p>
+        </div>
+      </div>
+      <div class="gallery-title">Interior Perfection</div>
+    </div>
+
+    <div class="gallery-card">
+      <div class="gallery-image-wrapper">
+        <img src="https://imgur.com/SGRuUdj.jpg" alt="Interior after" class="gallery-image" />
+        <div class="gallery-overlay">
+          <p class="gallery-description">Hand wash and protection that lasts</p>
+        </div>
+      </div>
+      <div class="gallery-title">Mirror Finish</div>
+    </div>
+
+    <div class="gallery-card">
+      <div class="gallery-image-wrapper">
+        <img src="https://imgur.com/mrqn3T1.jpg" alt="Paint correction" class="gallery-image" />
+        <div class="gallery-overlay">
+          <p class="gallery-description">Removing swirls and scratches professionally</p>
+        </div>
+      </div>
+      <div class="gallery-title">Paint Correction</div>
+    </div>
+
+    <div class="gallery-card">
+      <div class="gallery-image-wrapper">
+        <img src="https://imgur.com/56lp9pO.jpg" alt="Ceramic coating" class="gallery-image" />
+        <div class="gallery-overlay">
+          <p class="gallery-description">Long‑lasting protection and shine</p>
+        </div>
+      </div>
+      <div class="gallery-title">Ceramic Protection</div>
+    </div>
+
+  </div>
+</section>
+
+  <!-- Services (dynamic via JS) -->
+  <section id="services" class="services-section">
+    <h2 class="section-title">Our Services</h2>
+    <div class="services-grid">
+      <!-- JS will populate service-card elements -->
+    </div>
+  </section>
+
+<!-- Testimonials -->
+<section id="testimonials" class="testimonials-section">
+  <h2 class="section-title">What Our Clients Say</h2>
+  <p class="section-subtitle">Real experiences. Real results.</p>
+  
+  <div id="testimonialsScroll" class="testimonials-scroll">
+    <!-- JS will inject testimonial cards -->
+  </div>
+
+  <!-- Book Now CTA inside section -->
+  <div class="testimonials-cta">
+    <p class="cta-tagline">Ready to experience that same 5-star shine?</p>
+    <button class="cta-button small-cta" onclick="openBookingModal()">Book Now <span class="cta-arrow">→</span></button>
+  </div>
+</section>
+
+<!-- Areas We Serve Section -->
+<section id="areas" class="areas-section">
+  <div class="areas-box">
+    <h2 class="section-title">Areas We Serve</h2>
+    <i data-lucide="map-pin" class="areas-icon"></i>
+    <p class="section-tagline">We proudly serve Winnipeg and surrounding areas. We come to your home, office, or wherever your vehicle is parked.</p>
+    <div class="areas-map">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d329270.02896955627!2d-97.48179021654286!3d49.85331520940831!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x52ea73fbf91a2b11%3A0x2b2a1afac6b9ca64!2sWinnipeg%2C%20MB%2C%20Canada!5e0!3m2!1sen!2sph!4v1753893360511!5m2!1sen!2sph" 
+    width="600" 
+    height="450" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+  <div class="container">
+
+    <!-- 🔥 Section Title & Tagline -->
+    <div class="section-header">
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-subtitle">We’re here to answer your questions and book your service.</p>
+    </div>
+
+    <!-- 💡 Wrap both cards inside contact-grid -->
+    <div class="contact-grid">
+
+<!-- Inquiry Card -->
+<div class="contact-card">
+  <h3 class="contact-title">Send Inquiry</h3>
+  <form 
+    class="contact-form" 
+    action="https://formspree.io/f/xrbqevpw" 
+    method="POST"
+  >
+    <input class="form-input" type="text" name="name" placeholder="Your Name" required>
+    <input class="form-input" type="email" name="email" placeholder="Your Email" required>
+    <input class="form-input" type="tel" name="phone" placeholder="Your Phone">
+    <textarea class="form-textarea" name="message" placeholder="Tell us about your vehicle and what services you're interested in..." required></textarea>
+
+    <!-- Optional anti-bot field -->
+    <input type="hidden" name="_captcha" value="false">
+    
+    <button type="submit" class="form-submit">Send Inquiry</button>
+  </form>
+</div>
+
+      <!-- Booking Card with Embedded Iframe -->
+      <div class="booking-card">
+        <h3 class="contact-title">Book an Appointment</h3>
+        <iframe 
+          src="https://calendly.com/andestrishadrix/30min" 
+          class="booking-iframe" 
+          frameborder="0" 
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+
+    </div> <!-- end .contact-grid -->
+
+  </div>
+</section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-signature">
+      <div class="signature-card">
+        <h3 class="signature-title">Sam's Signature Experts</h3>
+        <p class="signature-description">Our mobile service covers the whole Winnipeg area, with packages from a quick shine to full interior restoration and paint protection.</p>
+        <p class="signature-tagline">“We bring the quality to you.”</p>
+      </div>
+        <div class="footer-cta">
+    <button class="cta-button small-cta" onclick="openBookingModal()">Book Now <span class="cta-arrow">→</span></button>
+  </div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-column">
+        <h4 class="footer-column-title">Our Services</h4>
+        <a href="#services" class="footer-link">Interior Detailing</a>
+        <a href="#services" class="footer-link">Exterior Detailing</a>
+        <a href="#services" class="footer-link">Full Package</a>
+        <a href="#services" class="footer-link">Paint Correction</a>
+        <a href="#services" class="footer-link">Ceramic Coating</a>
+        <a href="#services" class="footer-link">Headlight Restoration</a>
+      </div>
+      <div class="footer-column">
+        <h4 class="footer-column-title">Quick Links</h4>
+        <a href="#" class="footer-link">Home</a>
+        <a href="#about" class="footer-link">About Us</a>
+        <a href="#gallery" class="footer-link">Our Work</a>
+        <a href="#testimonials" class="footer-link">Customer Reviews</a>
+        <a href="#contact" class="footer-link">Get Quote</a>
+      </div>
+<div class="footer-column">
+  <h4 class="footer-column-title">Contact & Service</h4>
+
+  <div class="footer-contact-item">
+    <i data-lucide="phone" class="footer-contact-icon"></i>
+    <div class="footer-contact-text">(204) 123‑4567</div>
+  </div>
+
+  <div class="footer-contact-item">
+    <i data-lucide="mail" class="footer-contact-icon"></i>
+    <div class="footer-contact-text">info@samssignatureexperts.com</div>
+  </div>
+
+  <div class="footer-contact-item">
+    <i data-lucide="map-pin" class="footer-contact-icon"></i>
+    <div class="footer-contact-text">Serving Winnipeg & Surrounding Areas</div>
+  </div>
+</div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2024 Sam's Signature Experts. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    lucide.createIcons();
+  });
+</script>
+<script>
+  const form = document.querySelector('.contact-form');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); // stop page reload
+
+    const formData = new FormData(form);
+
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+      form.reset();
+      alert('Inquiry sent successfully! ✅');
+    } else {
+      alert('Oops! Something went wrong. ❌');
+    }
+  });
+</script>
+</body>
+</html>
