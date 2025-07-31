@@ -68,6 +68,7 @@
     ]
   }
   </script>
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript"></script>
 </head>
 <body class="website-container">
 
@@ -116,11 +117,7 @@
 
 <!-- Hero Section -->
 <section class="hero-section">
-  <!-- ✅ Background Image Container -->
-<div class="car-image-container">
-  <img src="https://imgur.com/XM2cusI.png" alt="2023 Tesla Model 3 Silver" class="car-image" />
-  <div class="car-shadow"></div>
-</div>
+  <div class="hero-overlay"></div>
 
   <div class="hero-content hero-text">
     <h1 class="hero-title">Mobile Car Detailing in <span class="title-accent">Winnipeg</span></h1>
@@ -140,7 +137,7 @@
 </section>
 
 <!-- About / Why Choose Us -->
-<section id="about" class="about-section">
+<section id="gallery" class="about-section">
   <div class="section-header">
     <h2 class="section-title">Your Car, Detailed Where & When You Want</h2>
     <p class="section-subtitle quality-tagline">We bring the quality to you.</p>
@@ -187,61 +184,157 @@
   </div>
 </section>
 
-<section id="gallery" class="gallery-section">
-  <h2 class="section-title">Our Work</h2>
-  <p class="transform-tagline">Transforming vehicles, one detail at a time</p>
-  <div class="gallery-grid">
+<section id="services" class="services-section">
+  <h2 class="section-title">Our Services</h2>
+  <p class="section-subtitle quality-tagline">Choose what's right for you.</p>
 
-    <div class="gallery-card">
-      <div class="gallery-image-wrapper">
-        <img src="https://imgur.com/4AACSu4.jpg" alt="Interior before" class="gallery-image" />
-        <div class="gallery-overlay">
-          <p class="gallery-description">Deep cleaning that restores like‑new condition</p>
-        </div>
+  <div class="services-grid">
+
+    <!-- INTERIOR DETAILING -->
+    <div class="service-card white-bg">
+          <img class="service-image" src="https://i.imgur.com/YOUR_IMAGE_ID.jpg" alt="Service image">
+      <h3 class="service-title dark-text">INTERIOR DETAILING</h3>
+      <p class="service-description dark-text">
+        Deep cleaning of seats, carpets, mats, door panels, dashboard, and more. Odor removal and stain treatment included. Pristine elegance, restored within.
+      </p>
+      <div class="service-price dark-text">$130–$180</div>
+      <div class="service-pricing">
+        <p class="pricing-item dark-text"><strong>Sedan</strong>: $130</p>
+        <p class="pricing-item dark-text"><strong>SUV</strong>: $150</p>
+        <p class="pricing-item dark-text"><strong>7 Seater</strong>: $180</p>
       </div>
-      <div class="gallery-title">Interior Perfection</div>
+      <div class="service-features">
+        <ul class="service-features-list">
+          <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Deep seat cleaning</span></li>
+          <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Carpet & mat cleaning</span></li>
+          <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Dashboard detailing</span></li>
+          <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Door panel cleaning</span></li>
+          <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Odor removal</span></li>
+          <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Stain treatment</span></li>
+        </ul>
+      </div>
+      <button class="service-book-btn" onclick="openBookingModal()">Book Now</button>
     </div>
 
-    <div class="gallery-card">
-      <div class="gallery-image-wrapper">
-        <img src="https://imgur.com/SGRuUdj.jpg" alt="Interior after" class="gallery-image" />
-        <div class="gallery-overlay">
-          <p class="gallery-description">Hand wash and protection that lasts</p>
-        </div>
+    <!-- EXTERIOR DETAILING -->
+    <div class="service-card white-bg">
+          <img class="service-image" src="https://i.imgur.com/YOUR_IMAGE_ID.jpg" alt="Service image">
+      <h3 class="service-title dark-text">EXTERIOR DETAILING</h3>
+      <p class="service-description dark-text">
+        Hand wash, tire shine, and trim conditioning. We bring back the fresh-off-the-lot look without leaving any swirls. Showroom shine, every time.
+      </p>
+      <div class="service-price dark-text">$70–$90</div>
+      <div class="service-pricing">
+        <p class="pricing-item dark-text"><strong>Sedan</strong>: $70</p>
+        <p class="pricing-item dark-text"><strong>SUV</strong>: $90</p>
       </div>
-      <div class="gallery-title">Mirror Finish</div>
+      <div class="service-features">
+        <ul class="service-features-list">
+          <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Hand wash</span></li>
+          <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Tire shine</span></li>
+          <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Trim conditioning</span></li>
+          <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Swirl-free finish</span></li>
+          <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Premium products</span></li>
+        </ul>
+      </div>
+      <button class="service-book-btn" onclick="openBookingModal()">Book Now</button>
     </div>
 
-    <div class="gallery-card">
-      <div class="gallery-image-wrapper">
-        <img src="https://imgur.com/mrqn3T1.jpg" alt="Paint correction" class="gallery-image" />
-        <div class="gallery-overlay">
-          <p class="gallery-description">Removing swirls and scratches professionally</p>
-        </div>
-      </div>
-      <div class="gallery-title">Paint Correction</div>
-    </div>
-
-    <div class="gallery-card">
-      <div class="gallery-image-wrapper">
-        <img src="https://imgur.com/56lp9pO.jpg" alt="Ceramic coating" class="gallery-image" />
-        <div class="gallery-overlay">
-          <p class="gallery-description">Long‑lasting protection and shine</p>
-        </div>
-      </div>
-      <div class="gallery-title">Ceramic Protection</div>
-    </div>
-
+<!-- FULL PACKAGE – now white-bg and dark-text -->
+<div class="service-card white-bg">
+      <img class="service-image" src="https://i.imgur.com/YOUR_IMAGE_ID.jpg" alt="Service image">
+  <h3 class="service-title dark-text">FULL PACKAGE</h3>
+  <p class="service-description dark-text">
+    Interior and exterior packages combined. The Ultimate clean – inside and out. Perfect for resales, Uber/Lyft drivers, or weekend refreshes.
+  </p>
+  <div class="service-price dark-text">$170–$220</div>
+  <div class="service-pricing">
+    <p class="pricing-item dark-text"><strong>Sedan</strong>: $170</p>
+    <p class="pricing-item dark-text"><strong>SUV</strong>: $200</p>
+    <p class="pricing-item dark-text"><strong>7 Seater</strong>: $220</p>
   </div>
-</section>
+  <div class="service-features">
+    <ul class="service-features-list">
+      <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Exterior Package</span></li>
+      <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Interior Package</span></li>
+      <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Complete protection</span></li>
+      <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Best value</span></li>
+    </ul>
+  </div>
+  <button class="service-book-btn" onclick="openBookingModal()">Book Now</button>
+</div>
 
-  <!-- Services (dynamic via JS) -->
-  <section id="services" class="services-section">
-    <h2 class="section-title">Our Services</h2>
-    <div class="services-grid">
-      <!-- JS will populate service-card elements -->
-    </div>
-  </section>
+<!-- PAINT CORRECTION – now gray-bg and light-text -->
+<div class="service-card gray-bg">
+      <img class="service-image" src="https://i.imgur.com/YOUR_IMAGE_ID.jpg" alt="Service image">
+  <h3 class="service-title light-text">PAINT CORRECTION</h3>
+  <p class="service-description light-text">
+    Professional paint correction to remove swirls, scratches, and restore your vehicle's finish. Flawless finish, expertly revived.
+  </p>
+  <div class="service-price light-text">$160–$350</div>
+  <div class="service-pricing">
+    <p class="pricing-item light-text"><strong>Stage 1</strong>: Sedan: $160 | SUV: $200 | Large SUV: $250</p>
+    <p class="pricing-item light-text"><strong>Stage 2</strong>: Sedan: $200 | SUV: $250 | Large SUV: $300</p>
+    <p class="pricing-item light-text"><strong>Stage 3</strong>: Sedan: $250 | SUV: $300 | Large SUV: $350</p>
+  </div>
+  <div class="service-features">
+    <ul class="service-features-list">
+      <li class="feature-item"><div class="feature-check"></div><span class="feature-text light-text">Light swirl removal</span></li>
+      <li class="feature-item"><div class="feature-check"></div><span class="feature-text light-text">Minor scratch correction</span></li>
+      <li class="feature-item"><div class="feature-check"></div><span class="feature-text light-text">Single stage polish</span></li>
+      <li class="feature-item"><div class="feature-check"></div><span class="feature-text light-text">Paint enhancement</span></li>
+      <li class="feature-item"><div class="feature-check"></div><span class="feature-text light-text">UV protection</span></li>
+    </ul>
+  </div>
+  <button class="service-book-btn" onclick="openBookingModal()">Book Now</button>
+</div>
+
+<!-- PAINT CORRECTION & CERAMIC COATING – now gray-bg and light-text -->
+<div class="service-card gray-bg">
+      <img class="service-image" src="https://i.imgur.com/YOUR_IMAGE_ID.jpg" alt="Service image">
+  <h3 class="service-title light-text">PAINT CORRECTION & CERAMIC COATING</h3>
+  <p class="service-description light-text">Months-long paint protection with premium ceramic and correction.</p>
+  <div class="service-price light-text">$350–$750</div>
+  <div class="service-pricing">
+    <p class="pricing-item light-text"><strong>1 Year</strong>: Sedan: $350 | SUV: $400 | Large SUV: $450</p>
+    <p class="pricing-item light-text"><strong>3 Year</strong>: Sedan: $500 | SUV: $550 | Large SUV: $600</p>
+    <p class="pricing-item light-text"><strong>5 Year</strong>: Sedan: $650 | SUV: $700 | Large SUV: $750</p>
+  </div>
+  <div class="service-features">
+    <ul class="service-features-list">
+      <li class="feature-item"><div class="feature-check"></div><span class="feature-text light-text">Multi-stage paint correction</span></li>
+      <li class="feature-item"><div class="feature-check"></div><span class="feature-text light-text">Premium ceramic coating</span></li>
+      <li class="feature-item"><div class="feature-check"></div><span class="feature-text light-text">5+ years protection</span></li>
+      <li class="feature-item"><div class="feature-check"></div><span class="feature-text light-text">Hydrophobic properties</span></li>
+      <li class="feature-item"><div class="feature-check"></div><span class="feature-text light-text">UV & chemical resistance</span></li>
+    </ul>
+  </div>
+  <button class="service-book-btn" onclick="openBookingModal()">Book Now</button>
+</div>
+
+<!-- HEADLIGHT RESTORATION – now gray-bg and light-text -->
+<div class="service-card gray-bg">
+    <img class="service-image" src="https://i.imgur.com/YOUR_IMAGE_ID.jpg" alt="Service image">
+  <h3 class="service-title light-text">HEADLIGHT RESTORATION</h3>
+  <p class="service-description light-text">
+    Restore clarity and brightness to your headlights, enhancing both nighttime visibility and overall vehicle appearance. 
+  </p>
+  <div class="service-price light-text">$60</div>
+  <div class="service-pricing">
+    <p class="pricing-item light-text"><strong>Flat Rate</strong>: $60</p>
+  </div>
+  <div class="service-features">
+    <ul class="service-features-list">
+      <li class="feature-item"><div class="feature-check"></div><span class="feature-text light-text">Professional restoration</span></li>
+      <li class="feature-item"><div class="feature-check"></div><span class="feature-text light-text">UV protection applied</span></li>
+      <li class="feature-item"><div class="feature-check"></div><span class="feature-text light-text">Crystal clear results</span></li>
+      <li class="feature-item"><div class="feature-check"></div><span class="feature-text light-text">Improved visibility</span></li>
+      <li class="feature-item"><div class="feature-check"></div><span class="feature-text light-text">Aesthetic enhancement</span></li>
+    </ul>
+  </div>
+  <button class="service-book-btn" onclick="openBookingModal()">Book Now</button>
+</div>
+</section>
 
 <!-- Testimonials -->
 <section id="testimonials" class="testimonials-section">
@@ -258,6 +351,7 @@
     <button class="cta-button small-cta" onclick="openBookingModal()">Book Now <span class="cta-arrow">→</span></button>
   </div>
 </section>
+
 
 <!-- Areas We Serve Section -->
 <section id="areas" class="areas-section">
@@ -381,6 +475,15 @@
       <p class="footer-copyright">© 2024 Sam's Signature Experts. All rights reserved.</p>
     </div>
   </footer>
+
+<!-- Calendly Modal -->
+<div id="calendly-modal" class="calendly-modal">
+  <div class="calendly-content">
+    <button class="close-modal" onclick="closeBookingModal()">×</button>
+    <iframe src="https://calendly.com/andestrishadrix/30min" frameborder="0" allowfullscreen></iframe>
+  </div>
+</div>
+
 
   <script src="script.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>

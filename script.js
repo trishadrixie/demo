@@ -1,78 +1,5 @@
 // Sam's Signature Experts - Mobile Car Detailing Website JavaScript
 
-// Service data
-const services = [
-    {
-        title: "INTERIOR DETAILING",
-        description: "Deep cleaning of seats, carpets, mats, door panels, dashboard, and more. Odor removal and stain treatment included. Pristine elegance, restored within.",
-        priceRange: "$130-$180",
-        pricing: [
-            { type: "**Sedan**", price: "130" },
-            { type: "**SUV**", price: "150" },
-            { type: "**7 Seater**", price: "180" }
-        ],
-        features: ["Deep seat cleaning", "Carpet & mat cleaning", "Dashboard detailing", "Door panel cleaning", "Odor removal", "Stain treatment"],
-        isHighlighted: false
-    },
-    {
-        title: "EXTERIOR DETAILING",
-        description: "Hand wash, tire shine, and trim conditioning. We bring back the fresh-off-the-lot look without leaving any swirls. Showroom shine, every time.",
-        priceRange: "$70-$90",
-        pricing: [
-            { type: "**Sedan**", price: "70" },
-            { type: "**SUV**", price: "90" }
-        ],
-        features: ["Hand wash", "Tire shine", "Trim conditioning", "Swirl-free finish", "Premium products"],
-        isHighlighted: false
-    },
-    {
-        title: "FULL PACKAGE",
-        description: "Interior and exterior packages combined. The Ultimate clean – inside and out. Perfect for resales, Uber/Lyft drivers, or weekend refreshes.",
-        priceRange: "$170-$220",
-        pricing: [
-            { type: "**Sedan**", price: "170" },
-            { type: "**SUV**", price: "200" },
-            { type: "**7 Seater**", price: "220" }
-        ],
-        features: ["Exterior Package", "Interior Package", "Complete protection", "Best value"],
-        isHighlighted: true
-    },
-    {
-        title: "PAINT CORRECTION",
-        description: "Professional paint correction to remove swirls, scratches, and restore your vehicle's finish. Flawless finish, expertly revived.",
-        priceRange: "$160-$350",
-        pricing: [
-            { type: "**Stage 1**", price: "Sedan: $160 | SUV: $200 | Large SUV: $250" },
-            { type: "**Stage 2**", price: "Sedan: $200 | SUV: $250 | Large SUV: $300" },
-            { type: "**Stage 3**", price: "Sedan: $250 | SUV: $300 | Large SUV: $350" }
-        ],
-        features: ["Light swirl removal", "Minor scratch correction", "Single stage polish", "Paint enhancement", "UV protection"],
-        isHighlighted: false
-    },
-    {
-        title: "PAINT CORRECTION & CERAMIC COATING",
-        description: "Months-long paint protection with premium ceramic and correction.",
-        priceRange: "$350-$750",
-        pricing: [
-            { type: "**1 Year Protection:**", price: "Sedan: $350 | SUV: $400 | Large SUV: $450" },
-            { type: "**3 Year Protection:**", price: "Sedan: $500 | SUV: $550 | Large SUV: $600" },
-            { type: "**5 Year Protection:**", price: "Sedan: $650 | SUV: $700 | Large SUV: $750" }
-        ],
-        features: ["Multi-stage paint correction", "Premium ceramic coating", "5+ years protection", "Hydrophobic properties", "UV & chemical resistance"],
-        isHighlighted: false
-    },
-    {
-        title: "HEADLIGHT RESTORATION",
-        description: "Restore clarity and brightness to your headlights for improved visibility and aesthetics.",
-        priceRange: "$60",
-        pricing: [
-            { type: "**Flat Rate**", price: "60" }
-        ],
-        features: ["Professional restoration", "UV protection applied", "Crystal clear results", "Improved visibility", "Aesthetic enhancement"],
-        isHighlighted: false
-    }
-];
-
 // Testimonials data
 const testimonials = [
     {
@@ -231,83 +158,6 @@ function animateStats() {
     }, duration / increment);
 }
 
-
-// Services grid generation
-function generateServicesGrid() {
-    const servicesGrid = document.querySelector('.services-grid');
-    servicesGrid.innerHTML = '';
-    
-    services.forEach((service, index) => {
-        const isBottomThree = index >= 3;
-        const cardClass = isBottomThree ? 'gray-bg' : 'white-bg';
-        const textClass = isBottomThree ? 'light-text' : 'dark-text';
-        const dividerClass = isBottomThree ? 'light' : 'dark';
-        const btnClass = isBottomThree ? 'light-btn' : 
-                         service.title === "PAINT CORRECTION" ? 'outlined-btn' : 'dark-btn';
-        
-        const serviceCard = document.createElement('div');
-        serviceCard.className = `service-card ${cardClass}`;
-        
-        const titleHTML = service.title === "PAINT CORRECTION & CERAMIC COATING" ? 
-            `<div>PAINT CORRECTION</div><div>& CERAMIC COATING</div>` : 
-            service.title;
-        
-        let pricingHTML = '';
-        service.pricing.forEach(price => {
-            if (price.price) {
-                if (price.type.includes('**')) {
-                    const formattedType = price.type.replace(/\*\*/g, '<strong>').replace(/<\/strong>(\s*<strong>)/g, '</strong>$1');
-                    pricingHTML += `<div class="pricing-item ${textClass}">${formattedType}: $<span style="font-weight: bold;">${price.price}</span></div>`;
-                } else {
-                    pricingHTML += `<div class="pricing-item ${textClass}">${price.type}: $${price.price}</div>`;
-                }
-            } else {
-                pricingHTML += `<div class="pricing-item ${textClass}">${price.type}</div>`;
-            }
-        });
-        
-        let featuresHTML = '';
-        service.features.forEach(feature => {
-            featuresHTML += `
-                <div class="feature-item">
-                    <div class="feature-check"></div>
-                    <span class="feature-text ${textClass}">${feature}</span>
-                </div>
-            `;
-        });
-        
-        serviceCard.innerHTML = `
-            <div class="service-content">
-                <h3 class="service-title ${textClass}">
-                    ${titleHTML}
-                </h3>
-                <p class="service-description ${textClass}">
-                    ${service.description}
-                </p>
-                <div class="service-divider ${dividerClass}"></div>
-                <div class="service-price ${textClass}">
-                    <span style="font-weight: bold;">${service.priceRange}</span>
-                </div>
-                <div class="service-pricing">
-                    ${pricingHTML}
-                </div>
-            </div>
-            
-            <div class="service-features">
-                <div class="service-features-list">
-                    ${featuresHTML}
-                </div>
-            </div>
-            
-            <button class="service-book-btn ${btnClass}" onclick="openBookingModal()">
-                Book Now
-            </button>
-        `;
-        
-        servicesGrid.appendChild(serviceCard);
-    });
-}
-
 // Testimonials generation
 function generateTestimonials() {
     const testimonialsScroll = document.getElementById('testimonialsScroll');
@@ -421,4 +271,15 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
+  function openBookingModal() {
+    document.getElementById('calendly-modal').style.display = 'flex';
+  }
 
+  function closeBookingModal() {
+    document.getElementById('calendly-modal').style.display = 'none';
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // generateServicesGrid(); ← comment this temporarily
+    generateTestimonials();
+});

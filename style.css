@@ -9,7 +9,7 @@
     /* Luxury deep blacks */
     --deep-black: hsl(0, 0%, 23%);
     --premium-black: hsl(0, 0%, 8%);
-    --charcoal-black: hsl(0, 0%, 12%);
+    --charcoal-black: hsl(0, 0%, 37%);
     --dark-gray: hsl(0, 0%, 23%);
     
     /* Minimal whites */
@@ -33,6 +33,10 @@
     --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.5);
     --shadow-red-premium: 0 0 40px rgba(244, 63, 94, 0.4);
     --glow-subtle: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 /* Reset and base styles */
@@ -231,13 +235,21 @@ body {
 /* Hero Section */
 .hero-section {
   position: relative;
-  min-height: 100vh;
-  background: var(--deep-black);
-  display: flex;
-  align-items: center;
-  justify-content: flex-start; /* 👈 align content to the left */
-  padding: 0 24px;
-  overflow: hidden;
+  background-image: url('https://imgur.com/NDEU9O0.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center top;
+  padding: 150px 20px;
+  color: white;
+  text-align: center;
+  
+} 
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 3, 3, 0.579); /* optional dark overlay */
+  z-index: 1;
 }
 
 .hero-content {
@@ -623,27 +635,54 @@ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 
 /* Services Section */
 .services-section {
-    padding: 128px 0;
+    padding: 96px 20px;
     background: var(--premium-black);
+    position: relative;
+}
+
+/* Top background image for Services */
+.services-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 180px;
+    background-image: url('https://i.imgur.com/YOUR_IMAGE_ID.jpg'); /* Replace with your own image */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 0;
+    opacity: 0.3;
+}
+
+.service-description::after {
+    content: "";
+    display: block;
+    height: 1px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1); /* or dark */
+    margin: 12px 0;
 }
 
 .services-grid {
+    position: relative;
+    z-index: 1;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 32px;
-    align-items: stretch;
-    max-width: 1400px;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+    max-width: 1300px;
     margin: 0 auto;
-    padding: 0 16px;
+    padding: 0 12px;
 }
 
 .service-card {
-    border-radius: 16px;
-    padding: 32px 48px; /* Reduced from 64px to 48px for less height while maintaining side spacing */
+    border-radius: 12px;
+    padding: 10px 20px; /* Reduced padding */
     display: flex;
     flex-direction: column;
-    min-height: 200px; /* Reduced from 220px */
-    height: auto;
+    min-height: auto;   /* Remove forced height */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* Softer shadow */
 }
 
 .service-card.white-bg {
@@ -654,11 +693,23 @@ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
     background: #575757;
 }
 
+/* Target the first 3 service cards and make all text gray */
+.service-card:nth-of-type(-n+3) {
+  color: #4a4a4a;
+}
+
+/* Override any nested .dark-text inside them */
+.service-card:nth-of-type(-n+3) .dark-text {
+  color: #4a4a4a !important;
+}
+
+
+/* Text styling */
 .service-title {
     font-size: 18px;
-    font-weight: bold;
-    margin-bottom: 12px;
-    padding-top: 8px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    padding-top: 4px;
     text-align: center;
 }
 
@@ -672,124 +723,85 @@ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 
 .service-description {
     font-size: 14px;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     line-height: 1.5;
-    min-height: 40px;
     text-align: center;
+    color: rgba(255, 255, 255, 0.75);
 }
 
-.service-description.dark-text {
-    color: rgba(0, 0, 0, 0.8);
-}
-
-.service-description.light-text {
-    color: rgba(255, 255, 255, 0.8);
-}
-
+/* Divider */
 .service-divider {
     width: 100%;
     height: 1px;
-    margin: 16px 0;
+    margin: 12px 0;
+    background: rgb(220, 220, 220); /* Unified light style for all */
 }
 
-.service-divider.dark {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-.service-divider.light {
-    background: rgba(255, 255, 255, 0.2);
-}
-
+/* Pricing */
 .service-price {
-    font-size: 32px;
-    font-weight: bold;
-    margin-bottom: 12px;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
     text-align: center;
-}
-
-.service-price.dark-text {
-    color: var(--charcoal-black);
-}
-
-.service-price.light-text {
     color: var(--pure-white);
 }
 
 .service-pricing {
-    margin-bottom: 16px;
-    min-height: 50px;
+    margin-bottom: 12px;
 }
 
 .pricing-item {
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.4;
     text-align: center;
+    color: var(--pure-white);
 }
 
-.pricing-item.dark-text {
-    color: rgba(0, 0, 0, 0.8);
-}
-
-.pricing-item.light-text {
-    color: rgba(255, 255, 255, 0.8);
-}
-
+/* Features */
 .service-features {
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     flex-grow: 1;
 }
 
 .service-features-list {
-    padding: 0 16px;
+    padding: 0 10px;
     overflow: hidden;
 }
 
 .feature-item {
     display: flex;
     align-items: center;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .feature-check {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--signature-red);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-right: 12px;
-    flex-shrink: 0;
-}
-
-.feature-check::after {
-    content: '✓';
-    color: var(--pure-white);
-    font-size: 16px;
-    font-weight: bold;
+    display: inline-block;
+    width: 32px; /* previously 19px */
+    height: 32px; /* previously 19px */
+    margin-right: 10px; /* give a bit more spacing */
+    background-image: url('https://imgur.com/KTXkkj5.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
 }
 
 .feature-text {
     font-size: 14px;
-    line-height: 1.4;
-    font-weight: bold;
-}
-
-.feature-text.dark-text {
-    color: rgba(0, 0, 0, 0.9);
-}
-
-.feature-text.light-text {
+    font-weight: 500;
     color: var(--pure-white);
 }
 
+/* Buttons */
 .service-book-btn {
     width: 100%;
-    border-radius: 12px;
-    padding: 12px;
-    font-size: 16px;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 15px;
+    font-weight: 600;
     border: none;
     cursor: pointer;
+    background: var(--signature-red);
+    color: var(--pure-white);
     transition: all 0.3s ease;
 }
 
@@ -803,15 +815,10 @@ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
     color: var(--charcoal-black);
 }
 
-.service-book-btn.outlined-btn {
-    background: var(--pure-white);
-    color: var(--charcoal-black);
-    border: 1px solid var(--charcoal-black);
-}
-
 .service-book-btn:hover {
-    opacity: 0.9;
+    background: var(--signature-red-dark, #b30000);
     transform: translateY(-1px);
+    opacity: 0.92;
 }
 
 /* Service Areas */
@@ -826,7 +833,8 @@ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     padding: 32px;
-    max-width: 600px;
+    width: 300px;
+    height: 300;
     margin: 0 auto;
     border-radius: 12px;
 }
@@ -1676,7 +1684,7 @@ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 
   .stats-container {
     margin-top: 10px;
-    text-align: left;
+    text-align: center;
   }
 
   .hero-cta {
@@ -1699,10 +1707,198 @@ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
     flex-wrap: wrap;
     justify-content: flex-start;
     gap: 16px;
+    text-align: center;
   }
 
   .stat-item {
     flex: 1 1 100px;
     min-width: 100px;
+    text-align: center;
   }
+}
+
+.calendly-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.3s ease;
+}
+
+.calendly-modal.open {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+
+.calendly-backdrop {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1;
+}
+
+.calendly-content {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  width: 95%;
+  max-width: 800px;
+  max-height: 90vh;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.3s ease;
+}
+
+.calendly-content iframe {
+  width: 100%;
+  height: 600px;
+  border: none;
+}
+
+.calendly-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 3;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding-top: 200px; /* increase from 150px to push content down */
+    padding-bottom: 100px; /* optional: increase bottom padding for breathing room */
+    background-size: cover; /* better for small screens than 'contain' */
+  }
+
+  .hero-content {
+    padding-top: 40px;
+    margin-top: 0; /* remove negative margin if not necessary */
+    padding-left: 16px;
+    padding-right: 16px;
+    text-align: center; /* optional: center-align text for small screens */
+  }
+
+  .hero-title {
+    font-size: clamp(26px, 8vw, 36px); /* slightly smaller title on mobile */
+  }
+
+  .hero-subtitle {
+    font-size: clamp(14px, 5vw, 18px); /* keep subtitle readable */
+  }
+
+  .hero-desc-text {
+    margin-top: 0; /* eliminate any upward pull on mobile */
+  }
+}
+
+.service-card.gray-bg {
+    background: #575757;
+    color: var(--pure-white);
+}
+
+.feature-text {
+    color: var(--pure-white);
+}
+
+.service-description.dark-text {
+    color: var(--charcoal-black); /* For light cards */
+}
+
+.service-description.light-text {
+    color: rgba(255, 255, 255, 0.75); /* For dark cards */
+}
+
+.service-image {
+  width: 100%;
+  max-height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+/* Divider after description in cards 1–3 */
+.service-card:nth-of-type(-n+3) .service-description::after {
+  content: "";
+  display: block;
+  margin: 16px 0;
+  height: 1px;
+  background-color: #ccc; /* light gray divider */
+  width: 100%;
+}
+
+/* Make feature-check white for cards 4 to 6 */
+.service-card:nth-of-type(n+4):nth-of-type(-n+6) .feature-check {
+  filter: brightness(0) invert(1); /* turns image white */
+}
+
+/* Modal base styles */
+.calendly-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  justify-content: center;
+  align-items: center;
+}
+
+/* Modal inner box */
+.calendly-content {
+  position: relative;
+  width: 90%;
+  max-width: 800px;
+  height: 80vh;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Calendly iframe */
+.calendly-content iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Close button */
+.close-modal {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 28px;
+  background: transparent;
+  color: #333;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
 }
