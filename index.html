@@ -30,44 +30,76 @@
   <script src="script.js" defer></script>
 
   <!-- Schema.org JSON-LD -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Sam's Signature Experts",
-    "image": "https://samssignatureexperts.com/logo.png",
-    "@id": "https://samssignatureexperts.com",
-    "url": "https://samssignatureexperts.com",
-    "telephone": "+1-204-123-4567",
-    "priceRange": "$$",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Winnipeg",
-      "addressRegion": "MB",
-      "postalCode": "R2C0A1",
-      "addressCountry": "CA"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 49.8951,
-      "longitude": -97.1384
-    },
-    "areaServed": {
-      "@type": "Place",
-      "name": "Winnipeg, Manitoba"
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "08:00",
-      "closes": "18:00"
-    },
-    "sameAs": [
-      "https://www.facebook.com/samssignatureexperts",
-      "https://www.instagram.com/samssignatureexperts"
-    ]
+ <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoDetailingService",
+  "name": "Sam's Signature Experts",
+  "description": "Sam's Signature Experts is Winnipeg’s top-rated mobile car detailing service, offering premium interior and exterior cleaning, paint protection, ceramic coating, and more — right at your doorstep.",
+  "image": "https://samssignatureexperts.com/logo.png",
+  "@id": "https://samssignatureexperts.com/#business",
+  "url": "https://samssignatureexperts.com",
+  "telephone": "+1-204-123-4567",
+  "email": "info@samssignatureexperts.com",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "123 Example Street",
+    "addressLocality": "Winnipeg",
+    "addressRegion": "MB",
+    "postalCode": "R2C 0A1",
+    "addressCountry": "CA"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 49.8951,
+    "longitude": -97.1384
+  },
+  "areaServed": {
+    "@type": "Place",
+    "name": "Winnipeg, Manitoba"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "opens": "08:00",
+    "closes": "18:00"
+  }],
+  "sameAs": [
+    "https://www.facebook.com/samssignatureexperts",
+    "https://www.instagram.com/samssignatureexperts"
+  ],
+  "hasMap": "https://www.google.com/maps?q=49.8951,-97.1384",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "120"
+  },
+  "serviceType": [
+    "Mobile Car Detailing",
+    "Interior Cleaning",
+    "Exterior Detailing",
+    "Paint Protection",
+    "Ceramic Coating"
+  ],
+  "founder": {
+    "@type": "Person",
+    "name": "Sam Reyes"
+  },
+  "foundingDate": "2022",
+  "brand": {
+    "@type": "Brand",
+    "name": "Sam's Signature Experts"
   }
-  </script>
+}
+</script>
   <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript"></script>
 </head>
 <body class="website-container">
@@ -124,11 +156,11 @@
     <p class="hero-subtitle">Interior, Exterior Services at Your Door</p>
     <p class="hero-desc-text">Whether you're at home or work, we bring top‑tier car detailing to you.</p>
 
-    <div class="stats-container">
-      <div class="stat-item"><div class="stat-number" id="carsDetailed">0+</div><div class="stat-label">Cars Detailed</div></div>
-      <div class="stat-item"><div class="stat-number" id="clientsSatisfied">0%</div><div class="stat-label">Client Satisfaction</div></div>
-      <div class="stat-item"><div class="stat-number" id="milesMoved">0+</div><div class="stat-label">Kms Moved</div></div>
-    </div>
+<div class="stats-container" id="statsSection">
+  <div class="stat-item"><div class="stat-number" id="carsDetailed">0+</div><div class="stat-label">Cars Detailed</div></div>
+  <div class="stat-item"><div class="stat-number" id="clientsSatisfied">0%</div><div class="stat-label">Client Satisfaction</div></div>
+  <div class="stat-item"><div class="stat-number" id="milesMoved">0+</div><div class="stat-label">Kms Moved</div></div>
+</div>
 
     <div class="hero-cta">
       <button class="cta-button" onclick="openBookingModal()">Book Now <span class="cta-arrow">→</span></button>
@@ -137,7 +169,7 @@
 </section>
 
 <!-- About / Why Choose Us -->
-<section id="gallery" class="about-section">
+<section id="about" class="about-section">
   <div class="section-header">
     <h2 class="section-title">Your Car, Detailed Where & When You Want</h2>
     <p class="section-subtitle quality-tagline">We bring the quality to you.</p>
@@ -184,6 +216,7 @@
   </div>
 </section>
 
+<!--SERVICES-->
 <section id="services" class="services-section">
   <h2 class="section-title">Our Services</h2>
   <p class="section-subtitle quality-tagline">Choose what's right for you.</p>
@@ -192,7 +225,7 @@
 
     <!-- INTERIOR DETAILING -->
     <div class="service-card white-bg">
-          <img class="service-image" src="https://i.imgur.com/YOUR_IMAGE_ID.jpg" alt="Service image">
+          <img class="service-image" src="https://imgur.com/5BziOkI.jpg" alt="Service image">
       <h3 class="service-title dark-text">INTERIOR DETAILING</h3>
       <p class="service-description dark-text">
         Deep cleaning of seats, carpets, mats, door panels, dashboard, and more. Odor removal and stain treatment included. Pristine elegance, restored within.
@@ -207,8 +240,7 @@
         <ul class="service-features-list">
           <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Deep seat cleaning</span></li>
           <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Carpet & mat cleaning</span></li>
-          <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Dashboard detailing</span></li>
-          <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Door panel cleaning</span></li>
+          <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Dashboard & Door panel detailing</span></li>
           <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Odor removal</span></li>
           <li class="feature-item"><div class="feature-check"></div><span class="feature-text dark-text">Stain treatment</span></li>
         </ul>
@@ -218,7 +250,7 @@
 
     <!-- EXTERIOR DETAILING -->
     <div class="service-card white-bg">
-          <img class="service-image" src="https://i.imgur.com/YOUR_IMAGE_ID.jpg" alt="Service image">
+          <img class="service-image" src="https://imgur.com/Iogqbfk.png" alt="Service image">
       <h3 class="service-title dark-text">EXTERIOR DETAILING</h3>
       <p class="service-description dark-text">
         Hand wash, tire shine, and trim conditioning. We bring back the fresh-off-the-lot look without leaving any swirls. Showroom shine, every time.
@@ -242,7 +274,7 @@
 
 <!-- FULL PACKAGE – now white-bg and dark-text -->
 <div class="service-card white-bg">
-      <img class="service-image" src="https://i.imgur.com/YOUR_IMAGE_ID.jpg" alt="Service image">
+      <img class="service-image" src="https://imgur.com/qhDy6uF.png" alt="Service image">
   <h3 class="service-title dark-text">FULL PACKAGE</h3>
   <p class="service-description dark-text">
     Interior and exterior packages combined. The Ultimate clean – inside and out. Perfect for resales, Uber/Lyft drivers, or weekend refreshes.
@@ -266,7 +298,7 @@
 
 <!-- PAINT CORRECTION – now gray-bg and light-text -->
 <div class="service-card gray-bg">
-      <img class="service-image" src="https://i.imgur.com/YOUR_IMAGE_ID.jpg" alt="Service image">
+      <img class="service-image" src="https://imgur.com/bbczSvN.png" alt="Service image">
   <h3 class="service-title light-text">PAINT CORRECTION</h3>
   <p class="service-description light-text">
     Professional paint correction to remove swirls, scratches, and restore your vehicle's finish. Flawless finish, expertly revived.
@@ -291,9 +323,9 @@
 
 <!-- PAINT CORRECTION & CERAMIC COATING – now gray-bg and light-text -->
 <div class="service-card gray-bg">
-      <img class="service-image" src="https://i.imgur.com/YOUR_IMAGE_ID.jpg" alt="Service image">
+      <img class="service-image" src="https://imgur.com/PN2ZNpQ.png" alt="Service image">
   <h3 class="service-title light-text">PAINT CORRECTION & CERAMIC COATING</h3>
-  <p class="service-description light-text">Months-long paint protection with premium ceramic and correction.</p>
+  <p class="service-description light-text">Enjoy months-long paint protection enhanced by premium ceramic coating and meticulous paint correction for a flawless, long-lasting shine.</p>
   <div class="service-price light-text">$350–$750</div>
   <div class="service-pricing">
     <p class="pricing-item light-text"><strong>1 Year</strong>: Sedan: $350 | SUV: $400 | Large SUV: $450</p>
@@ -336,6 +368,41 @@
 </div>
 </section>
 
+<!--GALLERY-->
+<section id="gallery" class="gallery-section">
+  <div class="gallery-header">
+  <h2 class="gallery-title">Our Results</h2>
+  <p class="gallery-tagline">See the difference we make — real transformations and satisfied customers.</p>
+</div>
+
+  <div class="gallery-grid">
+    <!-- Before Image -->
+    <div class="gallery-card">
+      <img src="https://i.imgur.com/YOUR_BEFORE_IMAGE.jpg" alt="Before" class="gallery-image">
+      <div class="gallery-caption">Before</div>
+    </div>
+
+    <!-- Video Embed -->
+    <div class="gallery-card">
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" frameborder="0"
+          allowfullscreen></iframe>
+      </div>
+      <div class="gallery-caption">Demo Video</div>
+    </div>
+
+    <!-- After Image -->
+    <div class="gallery-card">
+      <img src="https://i.imgur.com/YOUR_AFTER_IMAGE.jpg" alt="After" class="gallery-image">
+      <div class="gallery-caption">After</div>
+    </div>
+
+    <!--Testimonial Image-->
+        <div class="gallery-card">
+      <img src="testimonial.jpg" alt="Testimonial" class="gallery-image">
+    </div>
+  </div>
+</section>
 <!-- Testimonials -->
 <section id="testimonials" class="testimonials-section">
   <h2 class="section-title">What Our Clients Say</h2>

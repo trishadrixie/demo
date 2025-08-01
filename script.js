@@ -135,13 +135,13 @@ function closeBookingModal() {
     document.body.style.overflow = 'auto';
 }
 
-// Stats counter animation
+// Stats counter animation (scroll-activated)
+let statsAnimated = false;
+
 function animateStats() {
     const targets = { cars: 400, clients: 100, miles: 500 };
     const duration = 2000;
     const increment = 50;
-
-    const stats = { cars: 0, clients: 0, miles: 0 }; // ✅ Make sure this exists
 
     const timer = setInterval(() => {
         stats.cars = stats.cars < targets.cars ? Math.min(stats.cars + Math.ceil(targets.cars / increment), targets.cars) : stats.cars;
@@ -149,7 +149,7 @@ function animateStats() {
         stats.miles = stats.miles < targets.miles ? Math.min(stats.miles + Math.ceil(targets.miles / increment), targets.miles) : stats.miles;
 
         document.getElementById('carsDetailed').textContent = stats.cars + '+';
-        document.getElementById('clientsSatisfied').textContent = stats.clients + '%'; // ✅ changed here
+        document.getElementById('clientsSatisfied').textContent = stats.clients + '%';
         document.getElementById('milesMoved').textContent = stats.miles + '+';
 
         if (stats.cars >= targets.cars && stats.clients >= targets.clients && stats.miles >= targets.miles) {
@@ -157,6 +157,25 @@ function animateStats() {
         }
     }, duration / increment);
 }
+
+// Scroll-triggered stats observer
+const statsObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting && !statsAnimated) {
+            animateStats();
+            statsAnimated = true;
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.5 });
+
+// Start observing stats section when DOM loads
+document.addEventListener('DOMContentLoaded', function () {
+    const statsSection = document.getElementById('statsSection');
+    if (statsSection) {
+        statsObserver.observe(statsSection);
+    }
+});
 
 // Testimonials generation
 function generateTestimonials() {

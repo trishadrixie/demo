@@ -235,7 +235,7 @@ body {
 /* Hero Section */
 .hero-section {
   position: relative;
-  background-image: url('https://imgur.com/NDEU9O0.png');
+  background-image: url('https://imgur.com/uEfNz4k.png');
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center top;
@@ -248,7 +248,7 @@ body {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(3, 3, 3, 0.579); /* optional dark overlay */
+  background: rgba(3, 3, 3, 0.141); /* optional dark overlay */
   z-index: 1;
 }
 
@@ -551,86 +551,75 @@ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
   }
 }
 
-/* Gallery Section */
+/*GALLERY*/
 .gallery-section {
-  padding: 128px 1.5rem;
-  background: var(--deep-black);
+  padding: 80px 20px;
+  background: var(--premium-black);
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.gallery-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--pure-white);
+  margin-bottom: 12px;
+}
+
+.gallery-tagline {
+  font-size: 17px;
+  color: #d4d4d4;
+  max-width: 700px;
+  margin: 0 auto;
 }
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 32px;
-  margin-top: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
 .gallery-card {
-  background: transparent;
   border-radius: 12px;
   overflow: hidden;
-  padding: 0;
-  transition: transform 0.4s ease;
-  text-align: center;
+  background: var(--pure-white);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
 }
 
-/* Image wrapper + lift */
-.gallery-image-wrapper {
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
-  aspect-ratio: 1;
-  transition: transform 0.4s ease;
-}
-
-.gallery-card:hover .gallery-image-wrapper {
-  transform: translateY(-8px);
-}
-
-/* Image */
-.gallery-image {
+.gallery-media {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: filter 0.4s ease;
   display: block;
 }
 
-/* Darken image on hover */
-.gallery-card:hover .gallery-image {
-  filter: brightness(0.5);
+.video-card iframe {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
+  display: block;
 }
 
-/* Overlay for description only */
-.gallery-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  padding: 1rem;
-  background: rgba(0, 0, 0, 0.4);
-}
+/* Optional: Mobile tweak for better spacing */
+@media (max-width: 600px) {
+  .gallery-title {
+    font-size: 28px;
+  }
 
-.gallery-card:hover .gallery-overlay {
-  opacity: 1;
-}
-
-/* Always-visible title */
-.gallery-title {
-  font-size: 20px;
-  font-weight: bold;
-  color: var(--pure-white);
-  margin-top: 16px;
-}
-
-/* Hover-only description */
-.gallery-description {
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 14px;
-  text-align: center;
-  max-width: 90%;
+  .gallery-tagline {
+    font-size: 15px;
+  }
 }
 
 /* Services Section */
@@ -678,11 +667,12 @@ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 
 .service-card {
     border-radius: 12px;
-    padding: 10px 20px; /* Reduced padding */
+    padding: 6px 12px; /* Reduced padding */
     display: flex;
     flex-direction: column;
-    min-height: auto;   /* Remove forced height */
+    height: 650px; /* desktop */
     box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* Softer shadow */
+    overflow: hidden;
 }
 
 .service-card.white-bg {
@@ -708,7 +698,8 @@ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 .service-title {
     font-size: 18px;
     font-weight: 600;
-    margin-bottom: 10px;
+      font-size: 16px;
+  margin-bottom: 6px;
     padding-top: 4px;
     text-align: center;
 }
@@ -722,9 +713,9 @@ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 }
 
 .service-description {
-    font-size: 14px;
-    margin-bottom: 12px;
-    line-height: 1.5;
+  font-size: 13.5px;
+  margin-bottom: 8px;
+  line-height: 1.4;
     text-align: center;
     color: rgba(255, 255, 255, 0.75);
 }
@@ -739,10 +730,10 @@ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 
 /* Pricing */
 .service-price {
-    font-size: 28px;
     font-weight: 700;
-    margin-bottom: 8px;
-    text-align: center;
+  font-size: 22px;
+  margin-bottom: 6px;    
+  text-align: center;
     color: var(--pure-white);
 }
 
@@ -755,6 +746,8 @@ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
     line-height: 1.4;
     text-align: center;
     color: var(--pure-white);
+      font-size: 13px;
+
 }
 
 /* Features */
@@ -771,7 +764,7 @@ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 .feature-item {
     display: flex;
     align-items: center;
-    margin-bottom: 6px;
+    margin-bottom: -5px;
 }
 
 .feature-check {
@@ -783,12 +776,15 @@ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
+    margin-bottom: 4px
 }
 
 .feature-text {
     font-size: 14px;
     font-weight: 500;
     color: var(--pure-white);
+      font-size: 13px;
+
 }
 
 /* Buttons */
@@ -1130,7 +1126,7 @@ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
   padding: 32px;
   max-width: 700px;
   margin-left: 30px;
-  margin-right: auto;
+  margin-right: 30px;
   margin-top: 0;
   margin-bottom: 48px;
 }
@@ -1204,7 +1200,7 @@ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;    /* Equal width columns */
   max-width: 700px;                      /* Match .signature-card */
-  padding: 0 30px;                       /* Same horizontal padding */
+  padding: 0 0px;                       /* Same horizontal padding */
   margin: 0 auto 32px auto;
   box-sizing: border-box;
   gap: 0;
@@ -1832,10 +1828,11 @@ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 
 .service-image {
   width: 100%;
-  max-height: 160px;
+  height: 160px;
   object-fit: cover;
-  border-radius: 12px;
-  margin-bottom: 14px;
+  display: block;
+  border-radius: 12px;       /* Curved corners all around */
+  margin-bottom: 14px;       /* Adds spacing from the text below */
 }
 
 /* Divider after description in cards 1–3 */
@@ -1901,4 +1898,63 @@ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 @keyframes fadeIn {
   from { opacity: 0; transform: scale(0.95); }
   to { opacity: 1; transform: scale(1); }
+}
+
+.service-title {
+  margin-bottom: 10px; /* slightly tighter */
+}
+
+.service-description {
+  margin-bottom: 12px; /* cleaner spacing */
+}
+
+.service-price {
+  margin-top: 0px;
+  margin-bottom: 10px;
+}
+
+.service-pricing {
+  margin-bottom: 12px;
+}
+
+.service-features {
+  margin-bottom: 0;   /* tight against the button */
+  margin-top: 8px;    /* still spaced from pricing */
+}
+
+.service-book-btn {
+  margin-top: -6px;   /* adds the final breathing room */
+}
+
+.service-features {
+  margin-bottom: 0;
+  padding-bottom: 0; /* remove any extra internal space */
+}
+
+.service-features-list {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.feature-item:last-child {
+  margin-bottom: 0; /* no gap after the last checkmark */
+}
+
+.service-book-btn {
+  margin-top: 0px; /* bring it super close */
+}
+
+.service-divider {
+  margin-bottom: 0px;
+}
+
+.service-price {
+  margin-top: -10px;  /* bring it closer to the divider */
+}
+
+@media (max-width: 768px) {
+  .services-grid,
+  .gallery-grid {
+    padding: 0 44px; /* even more on mobile if you like */
+  }
 }
